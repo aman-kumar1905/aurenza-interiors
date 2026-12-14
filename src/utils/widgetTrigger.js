@@ -1,17 +1,16 @@
 const LAUNCHER_SELECTORS = [
-  'button[aria-label*="open" i]',
-  'button[aria-label*="chat" i]',
-  'button[aria-expanded]',
-  '.launcher',
-  '.widget-launcher',
-  'button',
+  'button.aiw-launcher',
+  'button[aria-label="Open chat"]',
 ]
 
 function isWidgetOpen(root) {
+  if (root.querySelector('.aiw-window:not([hidden])')) return true
+  if (root.querySelector('.aiw-window[hidden]')) return false
+
   const expandedBtn = root.querySelector('button[aria-expanded="true"]')
   if (expandedBtn) return true
 
-  const closeBtn = root.querySelector('button[aria-label*="close" i]')
+  const closeBtn = root.querySelector('button[aria-label="Close chat"]')
   if (closeBtn) return true
 
   const openPanel = root.querySelector(
