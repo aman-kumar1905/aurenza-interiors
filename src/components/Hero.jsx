@@ -16,7 +16,7 @@ export default function Hero() {
           decoding="sync"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/45 to-charcoal/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/55 via-charcoal/20 to-charcoal/65" />
       </div>
 
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
@@ -39,7 +39,7 @@ export default function Hero() {
           <button
             type="button"
             onClick={openLeadWidget}
-            className="bg-ivory text-charcoal px-7 py-3 text-sm tracking-wide hover:bg-champagne transition-colors duration-300"
+            className="bg-[#C9A876] text-[#1E1C1A] font-medium px-7 py-3 text-sm tracking-wide hover:bg-[#d4b687] transition-colors duration-300"
           >
             Get Instant Project Estimate (AI)
           </button>

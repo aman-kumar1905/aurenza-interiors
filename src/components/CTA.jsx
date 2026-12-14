@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Sparkles, CheckCircle2, AlertCircle } from 'lucide-react'
 import { openLeadWidget } from '../utils/widgetTrigger'
 import Reveal from './Reveal'
-import ctaImage from '../assets/images/cta/cta-main.jpg'
+import ctaImage from '../assets/images/projects/modern-residence.jpg'
 
 const SUBMIT_LEAD_URL = 'https://ai-lead-engine-backend.onrender.com/submit-lead'
 
@@ -115,9 +115,9 @@ export default function CTA({ prefilledLead = null }) {
           <div className="aspect-[3/2] max-w-md mx-auto lg:mx-0 overflow-hidden border border-ivory/15 bg-charcoal">
             <img
               src={ctaImage}
-              alt="Warm minimalist living room in evening light"
-              width={1024}
-              height={683}
+              alt="Warm travertine and fluted timber living room in evening light"
+              width={1462}
+              height={914}
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"
