@@ -25,8 +25,9 @@ export default function Navbar() {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return undefined
 
-    const sectionIds = links.map((l) => l.href.slice(1))
-    const elements = sectionIds
+    const observedIds = ['top', 'manifesto', ...links.map((l) => l.href.slice(1))]
+    const navHrefSet = new Set(links.map((l) => l.href))
+    const elements = observedIds
       .map((id) => document.getElementById(id))
       .filter(Boolean)
 
@@ -39,10 +40,11 @@ export default function Navbar() {
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
 
         if (visible?.target?.id) {
-          setActiveHref(`#${visible.target.id}`)
+          const href = `#${visible.target.id}`
+          setActiveHref(navHrefSet.has(href) ? href : '')
         }
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.4] }
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.1, 0.25, 0.5] }
     )
 
     elements.forEach((el) => observer.observe(el))

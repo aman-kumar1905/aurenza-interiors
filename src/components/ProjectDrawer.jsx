@@ -42,7 +42,7 @@ export default function ProjectDrawer({ project, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className="fixed inset-0 z-[60] flex justify-end"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-drawer-title"

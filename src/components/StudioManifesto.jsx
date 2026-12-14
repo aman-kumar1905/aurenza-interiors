@@ -16,8 +16,8 @@ export default function StudioManifesto() {
   return (
     <section id="manifesto" className="bg-ivory">
       <div className="py-24 md:py-32 px-6 md:px-12">
-        <Reveal className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-start">
-          <div className="md:pt-4">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <Reveal>
             <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-earth font-sans mb-6">
               Studio Manifesto
             </p>
@@ -31,10 +31,10 @@ export default function StudioManifesto() {
               functionality and visual harmony, so the result feels like it
               could only belong to the people living in it.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="md:pl-8">
-            <div className="aspect-[4/5] overflow-hidden bg-sand">
+          <Reveal delay={0.08} className="md:pl-8">
+            <div className="aspect-[4/5] max-h-[580px] overflow-hidden bg-sand">
               <img
                 src={introImage}
                 alt="Minimalist staircase interior with natural light"
@@ -45,8 +45,8 @@ export default function StudioManifesto() {
                 className="w-full h-full object-cover"
               />
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
 
       <div className="bg-charcoal text-ivory py-24 md:py-32 px-6 md:px-12">

@@ -97,29 +97,33 @@ export default function CTA({ prefilledLead = null }) {
   }
 
   return (
-    <section id="contact" className="relative py-24 md:py-36 px-6 md:px-12 overflow-hidden">
-      <img
-        src={ctaImage}
-        alt="Warm minimalist living room in evening light"
-        width={2000}
-        height={1200}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover"
-      />
-      <div className="absolute inset-0 bg-charcoal/75" />
+    <section id="contact" className="relative bg-charcoal py-24 md:py-32 px-6 md:px-12 overflow-hidden border-t border-ivory/10">
+      <Reveal className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center text-ivory">
+        <div className="lg:col-span-5 text-center lg:text-left space-y-6">
+          <div>
+            <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-champagne font-sans mb-4">
+              Private Consultation
+            </p>
+            <h2 className="font-serif text-4xl md:text-5xl leading-[1.1] mb-5">
+              Have a Space in Mind?
+            </h2>
+            <p className="font-sans text-base md:text-lg text-ivory/80">
+              Share your project brief for a studio callback, or get an instant ballpark estimate with our AI Design Concierge.
+            </p>
+          </div>
 
-      <Reveal className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center text-ivory">
-        <div className="lg:col-span-5 text-center lg:text-left">
-          <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-champagne font-sans mb-4">
-            Private Consultation
-          </p>
-          <h2 className="font-serif text-4xl md:text-5xl leading-[1.1] mb-5">
-            Have a Space in Mind?
-          </h2>
-          <p className="font-sans text-base md:text-lg text-ivory/80 mb-8">
-            Share your project brief for a studio callback, or get an instant ballpark estimate with our AI Design Concierge.
-          </p>
+          <div className="aspect-[3/2] max-w-md mx-auto lg:mx-0 overflow-hidden border border-ivory/15 bg-charcoal">
+            <img
+              src={ctaImage}
+              alt="Warm minimalist living room in evening light"
+              width={1024}
+              height={683}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
           <button
             type="button"
             onClick={openLeadWidget}
@@ -133,7 +137,7 @@ export default function CTA({ prefilledLead = null }) {
           </button>
         </div>
 
-        <div className="lg:col-span-7 bg-charcoal/85 backdrop-blur-md border border-ivory/15 p-6 md:p-8">
+        <div className="lg:col-span-7 bg-ivory/5 backdrop-blur-md border border-ivory/15 p-6 md:p-8">
           {status === 'success' ? (
             <div className="py-10 text-center space-y-4" role="status">
               <CheckCircle2 className="mx-auto text-champagne" size={40} aria-hidden="true" />

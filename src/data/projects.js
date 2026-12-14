@@ -1,5 +1,4 @@
 import modernResidence from '../assets/images/projects/modern-residence.jpg'
-import earthForm from '../assets/images/projects/earth-form.jpg'
 import earthFormDetail from '../assets/images/projects/earth-form-detail.jpg'
 import quietVilla from '../assets/images/projects/quiet-villa.jpg'
 import urbanExecutive from '../assets/images/projects/urban-executive.jpg'
@@ -67,10 +66,10 @@ export const projects = [
       { name: 'Raw Linen Weave', hex: '#C8BCA9' },
       { name: 'Aged Bronze', hex: '#4B4138' },
     ],
-    image: earthForm,
+    image: processMain,
     secondaryImage: earthFormDetail,
     gallery: [
-      { src: earthForm, alt: 'Earth & Form warm open-plan apartment living room' },
+      { src: processMain, alt: 'Earth & Form warm tactile interior material board' },
       { src: earthFormDetail, alt: 'Earth & Form tactile timber and stone vignette' },
       { src: woodImg, alt: 'Custom timber grain and finish sample' },
     ],
