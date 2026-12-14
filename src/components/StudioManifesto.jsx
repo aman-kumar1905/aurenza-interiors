@@ -1,6 +1,6 @@
 import Reveal from './Reveal'
 import { stats } from '../data/stats'
-import vignetteImage from '../assets/images/projects/modern-residence.jpg'
+import vignetteImage from '../assets/images/manifesto-staircase.png'
 import philosophyImage from '../assets/images/philosophy/philosophy-main.jpg'
 
 const pillars = [
@@ -54,12 +54,12 @@ export default function StudioManifesto() {
               <div className="aspect-[4/5] max-h-[580px] overflow-hidden bg-sand">
                 <img
                   src={vignetteImage}
-                  alt="Fluted walnut millwork, travertine stone wall, and natural linen seating in diffused daylight"
-                  width={1462}
-                  height={914}
+                  alt="Sculptural walnut and travertine curved staircase with brushed brass handrail and olive tree in diffused daylight"
+                  width={1200}
+                  height={1500}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover scale-[1.03]"
                 />
               </div>
               <figcaption className="mt-3 pt-3 border-t border-charcoal/15 text-[11px] tracking-[0.2em] uppercase font-sans text-earth">
