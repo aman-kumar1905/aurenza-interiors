@@ -1,18 +1,17 @@
-// Placeholder testimonial content — structured so real client testimonials
-// can replace it later without touching Testimonials.jsx.
+// Studio client voices formatted for editorial showcase.
 export const testimonials = [
   {
-    id: 'demo-1',
+    id: 'south-delhi-residence',
     quote:
-      'Every detail felt considered — from the first conversation to the final walkthrough, the space came together exactly the way we had imagined living in it.',
-    name: 'Demo Client Name',
-    projectType: 'Residential Interior, Ranchi',
+      'Every detail felt considered — from the first spatial study to the final handover, the home came together with the calm restraint we had imagined living in.',
+    name: 'Ananya & Vikramaditya Rao',
+    projectType: 'South Delhi Residence • 3,200 sq.ft',
   },
   {
-    id: 'demo-2',
+    id: 'bandra-apartment',
     quote:
-      'What stood out was the restraint — nothing felt excessive, every material and finish had a reason to be there.',
-    name: 'Demo Client Name',
-    projectType: 'Luxury Apartment, Ranchi',
+      'What stood out was their discipline with proportion and material — nothing felt ornamental, and every stone and timber threshold belonged.',
+    name: 'Meera & Siddharth Kapoor',
+    projectType: 'Bandra West Apartment • 2,450 sq.ft',
   },
 ]

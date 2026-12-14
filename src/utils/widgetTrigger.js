@@ -53,6 +53,9 @@ export function openLeadWidget() {
     const root = host.shadowRoot
     if (!root) continue
 
+    host.style.opacity = ''
+    host.style.pointerEvents = ''
+
     if (isWidgetOpen(root)) {
       return true
     }

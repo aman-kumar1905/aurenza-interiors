@@ -16,11 +16,11 @@ export default function Hero() {
           decoding="sync"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-charcoal/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 via-charcoal/45 to-charcoal/65" />
       </div>
 
       <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-        <p className="text-ivory/80 text-xs md:text-sm tracking-[0.3em] uppercase font-sans mb-6">
+        <p className="text-ivory/85 text-[10px] sm:text-xs md:text-sm tracking-[0.18em] sm:tracking-[0.28em] uppercase font-sans mb-6 whitespace-nowrap">
           Interior Architecture &bull; Design &bull; Craft
         </p>
         <h1 className="font-serif text-ivory text-4xl md:text-6xl lg:text-7xl leading-[1.1] max-w-4xl">

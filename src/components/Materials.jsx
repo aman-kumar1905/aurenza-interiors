@@ -35,10 +35,10 @@ export default function Materials() {
                 decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute bottom-4 left-4 text-ivory font-sans text-sm tracking-wide uppercase z-10">
+              <span className="absolute bottom-4 left-4 text-ivory font-sans text-sm font-medium tracking-wider uppercase z-10">
                 {material.label}
               </span>
-              <div className="absolute inset-0 bg-charcoal/20" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/20 to-transparent" />
             </div>
           ))}
         </div>

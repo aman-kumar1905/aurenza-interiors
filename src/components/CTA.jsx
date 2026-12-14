@@ -109,7 +109,7 @@ export default function CTA({ prefilledLead = null }) {
       />
       <div className="absolute inset-0 bg-charcoal/75" />
 
-      <Reveal className="relative z-10 max-w-5xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center text-ivory">
+      <Reveal className="relative z-10 max-w-7xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-12 items-center text-ivory">
         <div className="lg:col-span-5 text-center lg:text-left">
           <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-champagne font-sans mb-4">
             Private Consultation
@@ -125,8 +125,11 @@ export default function CTA({ prefilledLead = null }) {
             onClick={openLeadWidget}
             className="inline-flex items-center justify-center gap-2 border border-champagne text-champagne px-6 py-3 text-sm tracking-wide hover:bg-champagne hover:text-charcoal transition-colors duration-300"
           >
-            <Sparkles size={16} aria-hidden="true" />
-            Or Scope Your Project Instantly with AI
+            <Sparkles size={16} className="shrink-0" aria-hidden="true" />
+            <span>
+              Or Scope Your Project Instantly{' '}
+              <span className="whitespace-nowrap">with AI</span>
+            </span>
           </button>
         </div>
 
@@ -147,7 +150,7 @@ export default function CTA({ prefilledLead = null }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <form id="cta-form" onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label htmlFor="cta-name" className="block text-xs tracking-wider uppercase text-ivory/75 font-sans mb-1.5">
@@ -182,7 +185,7 @@ export default function CTA({ prefilledLead = null }) {
               </div>
 
               <div className="grid sm:grid-cols-2 gap-4">
-                <div>
+                <div className="sm:col-span-2">
                   <label htmlFor="cta-project" className="block text-xs tracking-wider uppercase text-ivory/75 font-sans mb-1.5">
                     Project Type &amp; City
                   </label>
@@ -194,10 +197,10 @@ export default function CTA({ prefilledLead = null }) {
                     value={form.projectTypeCity}
                     onChange={handleChange}
                     placeholder="e.g. 3BHK Turnkey, Ranchi"
-                    className="w-full bg-ivory/5 border border-ivory/25 px-3.5 py-2.5 text-sm text-ivory placeholder:text-ivory/40 focus:outline-none focus:border-champagne transition-colors"
+                    className="w-full bg-ivory/5 border border-ivory/25 px-3.5 py-2.5 text-xs sm:text-sm text-ivory placeholder:text-ivory/40 focus:outline-none focus:border-champagne transition-colors"
                   />
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <label htmlFor="cta-budget" className="block text-xs tracking-wider uppercase text-ivory/75 font-sans mb-1.5">
                     Approximate Budget Tier
                   </label>

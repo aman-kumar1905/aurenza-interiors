@@ -56,12 +56,26 @@ export default function App() {
 
   useEffect(() => {
     const lenis = lenisRef.current
-    if (!lenis) return
-    if (drawerOpen) {
-      lenis.stop()
-    } else {
-      lenis.start()
+    if (lenis) {
+      if (drawerOpen) {
+        lenis.stop()
+      } else {
+        lenis.start()
+      }
     }
+
+    if (typeof document === 'undefined') return undefined
+    const widgetHost = document.querySelector('[data-ai-lead-widget]')
+    if (widgetHost) {
+      if (drawerOpen) {
+        widgetHost.style.opacity = '0'
+        widgetHost.style.pointerEvents = 'none'
+      } else {
+        widgetHost.style.opacity = ''
+        widgetHost.style.pointerEvents = ''
+      }
+    }
+    return undefined
   }, [drawerOpen])
 
   function handleRequestProposal(payload) {

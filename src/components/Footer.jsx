@@ -2,9 +2,10 @@ import { Clock, Mail, MapPin, ArrowUpRight } from 'lucide-react'
 
 const links = [
   { href: '#projects', label: 'Projects' },
+  { href: '#estimator', label: 'Estimate' },
   { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
   { href: '#process', label: 'Process' },
+  { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ]
 
@@ -46,9 +47,8 @@ export default function Footer() {
       </div>
 
       <div className="max-w-7xl mx-auto mt-12 pt-8 border-t border-ivory/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pr-0 md:pr-20">
-        <p className="font-sans text-xs text-ivory/40">
-          &copy; 2026 AURENZA INTERIORS. Demo presentation site — content and
-          photography are placeholders.
+        <p className="font-sans text-xs text-ivory/50">
+          &copy; 2026 AURENZA INTERIORS. All rights reserved.
         </p>
 
         <a

@@ -23,7 +23,7 @@ function ServiceRow({ service, index }) {
 export default function Services() {
   return (
     <section id="services" className="bg-ivory py-24 md:py-32 px-6 md:px-12">
-      <div className="max-w-5xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <Reveal>
           <h2 className="font-serif text-3xl md:text-5xl leading-[1.15] text-charcoal max-w-xl mb-4">
             Designed From the Inside Out.

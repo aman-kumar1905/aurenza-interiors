@@ -53,7 +53,7 @@ export default function ProjectDrawer({ project, onClose }) {
         aria-hidden="true"
       />
 
-      <aside className="relative z-10 w-full max-w-2xl bg-ivory text-charcoal h-full overflow-y-auto shadow-2xl flex flex-col">
+      <aside className="relative z-10 w-[calc(100%-2.5rem)] sm:w-full max-w-2xl bg-ivory text-charcoal h-full overflow-y-auto shadow-2xl flex flex-col">
         <div className="sticky top-0 z-20 flex items-center justify-between px-6 md:px-8 py-5 bg-ivory/95 backdrop-blur-md border-b border-charcoal/10">
           <div>
             <p className="text-[11px] tracking-[0.25em] uppercase text-earth font-sans">
@@ -71,7 +71,7 @@ export default function ProjectDrawer({ project, onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close case study"
-            className="p-2 border border-charcoal/15 text-charcoal hover:bg-charcoal hover:text-ivory transition-colors"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center border border-charcoal/15 text-charcoal hover:bg-charcoal hover:text-ivory transition-colors"
           >
             <X size={20} aria-hidden="true" />
           </button>

@@ -14,95 +14,84 @@ function ProjectCard({ project, onSelect, index }) {
       : ''
   const imageBoxClass =
     project.layout === 'tall'
-      ? 'aspect-[4/5] md:aspect-auto md:h-full'
-      : 'aspect-[16/10]'
-
-  function handleKeyDown(e) {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      onSelect(project)
-    }
-  }
+      ? 'w-full min-h-[340px] aspect-[3/4] md:min-h-0 md:aspect-auto md:h-full'
+      : 'w-full min-h-[300px] sm:min-h-0 aspect-[4/3] sm:aspect-[16/10]'
 
   return (
     <Reveal
       as="article"
       delay={index * 0.06}
-      className={`group relative cursor-pointer ${spanClass}`}
+      className={`group relative ${spanClass}`}
     >
-      <div
-        role="button"
-        tabIndex={0}
-        aria-label={`View case study for ${project.title}`}
-        onClick={() => onSelect(project)}
-        onKeyDown={handleKeyDown}
-        className="relative h-full w-full"
-      >
-      <div
-        className={`${imageBoxClass} overflow-hidden ${
-          project.secondaryImage ? 'grid grid-cols-[2fr_1fr] gap-1' : ''
-        }`}
-      >
-        <img
-          src={project.image}
-          alt={`${project.title} — ${project.category}`}
-          width={1600}
-          height={1000}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-        />
-        {project.secondaryImage && (
+      <div className="relative h-full w-full overflow-hidden">
+        <div
+          className={`${imageBoxClass} overflow-hidden ${
+            project.secondaryImage ? 'grid grid-cols-[2fr_1fr] gap-1' : ''
+          }`}
+        >
           <img
-            src={project.secondaryImage}
-            alt={`${project.title} detail`}
-            width={800}
+            src={project.image}
+            alt={`${project.title} — ${project.category}`}
+            width={1600}
             height={1000}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
-        )}
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/25 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-ivory">
-        <p className="text-xs tracking-[0.25em] uppercase font-sans mb-2 line-clamp-1">
-          {project.category} &bull; {project.location}
-        </p>
-        <div className="flex items-center gap-3">
-          <h3 className="font-serif text-2xl md:text-3xl leading-tight line-clamp-2 transition-transform duration-300 group-hover:-translate-y-1">
-            {project.title}
-          </h3>
-          <ArrowUpRight
-            className="shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-            size={22}
-            aria-hidden="true"
-          />
+          {project.secondaryImage && (
+            <img
+              src={project.secondaryImage}
+              alt={`${project.title} detail`}
+              width={800}
+              height={1000}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+            />
+          )}
         </div>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-sans text-ivory/80">
-          <span>{project.area}</span>
-          <span aria-hidden="true">&bull;</span>
-          <span>{project.scope}</span>
-          <span aria-hidden="true">&bull;</span>
-          <span>{project.timeline}</span>
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/55 to-transparent pointer-events-none" />
+        <button
+          type="button"
+          aria-label={`View case study for ${project.title}`}
+          onClick={() => onSelect(project)}
+          className="absolute inset-0 z-10 cursor-pointer text-left"
+        />
+        <div className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none p-6 md:p-8 text-ivory">
+          <p className="text-xs tracking-[0.25em] uppercase font-sans mb-2 line-clamp-1">
+            {project.category} &bull; {project.location}
+          </p>
+          <div className="flex items-center gap-3">
+            <h3 className="font-serif text-2xl md:text-3xl leading-tight line-clamp-2 transition-transform duration-300 group-hover:-translate-y-1">
+              {project.title}
+            </h3>
+            <ArrowUpRight
+              className="shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+              size={22}
+              aria-hidden="true"
+            />
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-sans text-ivory/85">
+            <span>{project.area}</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>{project.scope}</span>
+            <span aria-hidden="true">&bull;</span>
+            <span>{project.timeline}</span>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
+            <span className="text-xs font-sans tracking-wide text-champagne underline underline-offset-4">
+              Open Case Study
+            </span>
+            <button
+              type="button"
+              onClick={openLeadWidget}
+              className="pointer-events-auto inline-flex items-center gap-1.5 border border-ivory/40 bg-charcoal/60 backdrop-blur-sm px-3.5 py-1.5 text-xs font-sans tracking-wide text-ivory hover:bg-champagne hover:text-charcoal hover:border-champagne transition-colors duration-300"
+            >
+              <Sparkles size={13} aria-hidden="true" />
+              Estimate Similar Space
+            </button>
+          </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center gap-3">
-          <span className="text-xs font-sans tracking-wide text-champagne underline underline-offset-4">
-            Open Case Study
-          </span>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation()
-              openLeadWidget()
-            }}
-            className="inline-flex items-center gap-1.5 border border-ivory/40 bg-charcoal/50 backdrop-blur-sm px-3.5 py-1.5 text-xs font-sans tracking-wide text-ivory hover:bg-champagne hover:text-charcoal hover:border-champagne transition-colors duration-300"
-          >
-            <Sparkles size={13} aria-hidden="true" />
-            Estimate Similar Space
-          </button>
-        </div>
-      </div>
       </div>
     </Reveal>
   )

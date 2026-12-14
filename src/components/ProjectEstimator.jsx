@@ -103,9 +103,18 @@ export default function ProjectEstimator({ onRequestProposal }) {
       onRequestProposal(payload)
     }
 
-    const contactEl = document.getElementById('contact')
-    if (contactEl && typeof contactEl.scrollIntoView === 'function') {
-      contactEl.scrollIntoView({ behavior: 'smooth' })
+    const isMobileViewport =
+      typeof window !== 'undefined' && window.innerWidth < 768
+    const scrollTarget = isMobileViewport
+      ? document.getElementById('cta-form') || document.getElementById('contact')
+      : document.getElementById('contact')
+
+    if (scrollTarget && typeof scrollTarget.scrollIntoView === 'function') {
+      scrollTarget.scrollIntoView(
+        scrollTarget.id === 'cta-form'
+          ? { behavior: 'smooth', block: 'center' }
+          : { behavior: 'smooth' }
+      )
     }
   }
 

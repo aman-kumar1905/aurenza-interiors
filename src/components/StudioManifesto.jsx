@@ -15,9 +15,9 @@ const principles = [
 export default function StudioManifesto() {
   return (
     <section id="manifesto" className="bg-ivory">
-      <div className="py-28 md:py-36 px-6 md:px-12">
-        <Reveal className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div>
+      <div className="py-24 md:py-32 px-6 md:px-12">
+        <Reveal className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-start">
+          <div className="md:pt-4">
             <p className="text-xs md:text-sm tracking-[0.3em] uppercase text-earth font-sans mb-6">
               Studio Manifesto
             </p>
@@ -34,7 +34,7 @@ export default function StudioManifesto() {
           </div>
 
           <div className="md:pl-8">
-            <div className="aspect-[2/3] overflow-hidden bg-sand">
+            <div className="aspect-[4/5] overflow-hidden bg-sand">
               <img
                 src={introImage}
                 alt="Minimalist staircase interior with natural light"
