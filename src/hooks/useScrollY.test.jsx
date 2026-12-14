@@ -1,36 +1,41 @@
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
-import { useScrollY } from './useScrollY'
+import { useScrolled } from './useScrollY'
 
-describe('useScrollY', () => {
+describe('useScrolled', () => {
   afterEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllGlobals()
     window.scrollY = 0
   })
 
-  it('starts at 0 and updates after a scroll event via rAF', () => {
+  it('starts false at top and flips to true only when crossing the threshold', () => {
     vi.stubGlobal('requestAnimationFrame', (cb) => {
       cb()
       return 1
     })
 
-    const { result } = renderHook(() => useScrollY())
-    expect(result.current).toBe(0)
+    const { result } = renderHook(() => useScrolled(40))
+    expect(result.current).toBe(false)
 
     act(() => {
-      window.scrollY = 240
+      window.scrollY = 20
       window.dispatchEvent(new Event('scroll'))
     })
+    expect(result.current).toBe(false)
 
-    expect(result.current).toBe(240)
+    act(() => {
+      window.scrollY = 120
+      window.dispatchEvent(new Event('scroll'))
+    })
+    expect(result.current).toBe(true)
   })
 
-  it('reflects the current scroll position immediately on mount, e.g. a mid-page reload', () => {
+  it('reflects scrolled state immediately on mount for mid-page reloads', () => {
     window.scrollY = 500
 
-    const { result } = renderHook(() => useScrollY())
+    const { result } = renderHook(() => useScrolled(40))
 
-    expect(result.current).toBe(500)
+    expect(result.current).toBe(true)
   })
 })

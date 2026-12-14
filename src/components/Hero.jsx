@@ -1,21 +1,19 @@
 import { ChevronDown } from 'lucide-react'
-import { useScrollY } from '../hooks/useScrollY'
+import { openLeadWidget } from '../utils/widgetTrigger'
 import heroImage from '../assets/images/hero/hero-main.jpg'
 
 export default function Hero() {
-  const scrollY = useScrollY()
-
   return (
     <section id="top" className="relative h-[100svh] min-h-[640px] overflow-hidden">
-      <div
-        className="parallax-layer absolute inset-0"
-        style={{ transform: `translateY(${scrollY * 0.15}px) scale(1.1)` }}
-      >
+      <div className="absolute inset-0">
         <img
           src={heroImage}
           alt="Contemporary living room with floor-to-ceiling windows and warm natural light"
           width={2000}
           height={1333}
+          loading="eager"
+          fetchpriority="high"
+          decoding="sync"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-charcoal/40" />
@@ -38,17 +36,18 @@ export default function Hero() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 mt-10">
-          <a
-            href="#projects"
+          <button
+            type="button"
+            onClick={openLeadWidget}
             className="bg-ivory text-charcoal px-7 py-3 text-sm tracking-wide hover:bg-champagne transition-colors duration-300"
           >
-            Explore Our Work
-          </a>
+            Get Instant Project Estimate (AI)
+          </button>
           <a
-            href="#contact"
+            href="#projects"
             className="border border-ivory text-ivory px-7 py-3 text-sm tracking-wide hover:bg-ivory hover:text-charcoal transition-colors duration-300"
           >
-            Book a Consultation
+            Explore Our Work
           </a>
         </div>
       </div>

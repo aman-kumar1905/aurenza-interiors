@@ -1,22 +1,53 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Menu, X } from 'lucide-react'
-import { useScrollY } from '../hooks/useScrollY'
+import { motion } from 'framer-motion'
+import { useScrolled } from '../hooks/useScrollY'
+import { openLeadWidget } from '../utils/widgetTrigger'
 
 const links = [
   { href: '#projects', label: 'Projects' },
+  { href: '#estimator', label: 'Estimate' },
   { href: '#services', label: 'Services' },
-  { href: '#about', label: 'About' },
   { href: '#process', label: 'Process' },
+  { href: '#about', label: 'About' },
   { href: '#contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
-  const scrollY = useScrollY()
+  const scrolled = useScrolled(40)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState('')
   const toggleRef = useRef(null)
-  const solid = scrollY > 40 || menuOpen
+  const solid = scrolled || menuOpen
   const textTone = solid ? 'text-charcoal' : 'text-ivory'
   const borderTone = solid ? 'border-charcoal' : 'border-ivory'
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined
+
+    const sectionIds = links.map((l) => l.href.slice(1))
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+
+    if (elements.length === 0) return undefined
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+        if (visible?.target?.id) {
+          setActiveHref(`#${visible.target.id}`)
+        }
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: [0.1, 0.4] }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
 
   function closeMenu() {
     setMenuOpen(false)
@@ -41,25 +72,37 @@ export default function Navbar() {
           AURENZA
         </a>
 
-        <ul className={`hidden md:flex items-center gap-10 font-sans text-sm tracking-wide ${textTone}`}>
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="relative py-1 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+        <ul className={`hidden md:flex items-center gap-8 lg:gap-10 font-sans text-sm tracking-wide ${textTone}`}>
+          {links.map((link) => {
+            const isActive = activeHref === link.href
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  aria-current={isActive ? 'location' : undefined}
+                  className="relative py-1 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-champagne after:transition-all after:duration-300 hover:after:w-full"
+                >
+                  {link.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute -bottom-0.5 left-0 right-0 h-px bg-champagne"
+                    />
+                  )}
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
-        <a
-          href="#contact"
+        <button
+          type="button"
+          onClick={openLeadWidget}
           className={`hidden md:inline-block border ${borderTone} ${textTone} px-5 py-2 text-sm tracking-wide hover:bg-charcoal hover:text-ivory hover:border-charcoal transition-colors duration-300`}
         >
-          Book a Consultation
-        </a>
+          AI Estimate &amp; Consult
+        </button>
 
         <button
           ref={toggleRef}
@@ -83,13 +126,16 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <a
-              href="#contact"
-              onClick={closeMenu}
+            <button
+              type="button"
+              onClick={() => {
+                closeMenu()
+                openLeadWidget()
+              }}
               className="inline-block border border-charcoal px-5 py-2 text-sm"
             >
-              Book a Consultation
-            </a>
+              AI Estimate &amp; Consult
+            </button>
           </li>
         </ul>
       )}

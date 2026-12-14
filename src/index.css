@@ -8,13 +8,17 @@ html {
 
 body {
   @apply bg-ivory text-charcoal font-sans antialiased;
+  overflow-x: clip;
 }
 
 a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #f7f3ec;
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #c9a876;
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(30, 28, 26, 0.4);
+  box-shadow: 0 0 0 4px rgba(30, 28, 26, 0.35);
   border-radius: 2px;
 }
 

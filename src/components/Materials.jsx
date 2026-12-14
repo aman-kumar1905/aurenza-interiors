@@ -1,4 +1,4 @@
-import { useInView } from '../hooks/useInView'
+import Reveal from './Reveal'
 import stone from '../assets/images/materials/stone.jpg'
 import wood from '../assets/images/materials/wood.jpg'
 import fabric from '../assets/images/materials/fabric.jpg'
@@ -16,11 +16,9 @@ const materials = [
 ]
 
 export default function Materials() {
-  const [ref, isInView] = useInView()
-
   return (
-    <section className="bg-sand py-24 md:py-32 px-6 md:px-12">
-      <div className={`max-w-7xl mx-auto reveal ${isInView ? 'is-visible' : ''}`} ref={ref}>
+    <section id="materials" className="bg-sand py-24 md:py-32 px-6 md:px-12">
+      <Reveal className="max-w-7xl mx-auto">
         <h2 className="font-serif text-3xl md:text-5xl leading-[1.15] text-charcoal max-w-xl mb-16">
           Details Make the Space.
         </h2>
@@ -34,16 +32,17 @@ export default function Materials() {
                 width={800}
                 height={800}
                 loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute bottom-4 left-4 text-ivory font-sans text-sm tracking-wide uppercase">
+              <span className="absolute bottom-4 left-4 text-ivory font-sans text-sm tracking-wide uppercase z-10">
                 {material.label}
               </span>
               <div className="absolute inset-0 bg-charcoal/20" />
             </div>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }
